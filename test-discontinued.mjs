@@ -26,7 +26,7 @@ const data = JSON.parse(readFileSync("./data/stations.json", "utf-8"));
 // --- データ整合性 -----------------------------------------------------------
 
 assert(Array.isArray(data.discontinuedStations), "discontinuedStationsが配列として存在する");
-assert(data.discontinuedStations.length === 506, `廃止済み観測所は506件 (実際: ${data.discontinuedStations.length})`);
+assert(data.discontinuedStations.length === 501, `廃止済み観測所は501件 (実際: ${data.discontinuedStations.length})`);
 
 const regionIds = new Set(data.regions.map((r) => r.id));
 const mainIds = new Set(data.stations.map((s) => s.id));
