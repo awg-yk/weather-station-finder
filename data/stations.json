@@ -1574,7 +1574,7 @@
         "snow",
         "humidity"
       ],
-      "stationType": "気象台等",
+      "stationType": "アメダス",
       "precNo": "15",
       "blockNo": "1674"
     },
@@ -9315,7 +9315,7 @@
         "snow",
         "humidity"
       ],
-      "stationType": "アメダス",
+      "stationType": "気象台等",
       "precNo": "40",
       "blockNo": "47646"
     },
@@ -25906,26 +25906,6 @@
   ],
   "discontinuedStations": [
     {
-      "id": "H429",
-      "name": "森",
-      "kana": "モリ",
-      "prefecture": "北海道",
-      "region": "hokkaido",
-      "lat": 42.1017,
-      "lon": 140.5617,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "2002-02-28"
-    },
-    {
       "id": "H627",
       "name": "筑波山",
       "kana": "ツクバサン",
@@ -25941,32 +25921,13 @@
         "sunshine",
         "snow"
       ],
-      "stationType": "気象台等",
+      "stationType": "アメダス",
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "1976-12-31",
+      "periodBasis": "daily",
       "precNo": "40",
       "blockNo": "1082"
-    },
-    {
-      "id": "H650",
-      "name": "亀山",
-      "kana": "カメヤマ",
-      "prefecture": "三重県",
-      "region": "kinki",
-      "lat": 34.8517,
-      "lon": 136.4633,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "1966-12-31"
     },
     {
       "id": "H673",
@@ -25986,27 +25947,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1968-12-31"
-    },
-    {
-      "id": "H676",
-      "name": "新島",
-      "kana": "ニイジマ",
-      "prefecture": "東京都",
-      "region": "kanto",
-      "lat": 34.37,
-      "lon": 139.2467,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "1966-12-31"
+      "observedTo": "1968-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "H751",
@@ -26028,28 +25970,9 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "2001-03-31",
+      "periodBasis": "daily",
       "precNo": "60",
       "blockNo": "47751"
-    },
-    {
-      "id": "H763",
-      "name": "防府",
-      "kana": "ホウフ",
-      "prefecture": "山口県",
-      "region": "chugoku",
-      "lat": 34.0517,
-      "lon": 131.53,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "1966-12-31"
     },
     {
       "id": "H816",
@@ -26069,30 +25992,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1962-12-31"
-    },
-    {
-      "id": "H821",
-      "name": "阿蘇山",
-      "kana": "アソサン",
-      "prefecture": "熊本県",
-      "region": "kyushu",
-      "lat": 32.88,
-      "lon": 131.0733,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine",
-        "snow"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "2017-12-11",
-      "precNo": "86",
-      "blockNo": "47821"
+      "observedTo": "1962-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "H894",
@@ -26114,28 +26015,9 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "2001-03-31",
+      "periodBasis": "daily",
       "precNo": "71",
       "blockNo": "47894"
-    },
-    {
-      "id": "H941",
-      "name": "沖永良部",
-      "kana": "オキノエラブ",
-      "prefecture": "鹿児島県",
-      "region": "kyushu",
-      "lat": 27.3367,
-      "lon": 128.58,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "1969-12-31"
     },
     {
       "id": "H963",
@@ -26155,7 +26037,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1965-12-31"
+      "observedTo": "1965-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "11011",
@@ -35126,12 +35009,14 @@
         "precipitation",
         "wind",
         "sunshine",
-        "snow"
+        "snow",
+        "humidity"
       ],
-      "stationType": "アメダス",
+      "stationType": "気象台等",
       "discontinued": true,
-      "observedFrom": "1974-11-01",
+      "observedFrom": "1961-01-01",
       "observedTo": "2017-12-11",
+      "periodBasis": "daily",
       "precNo": "86",
       "blockNo": "47821"
     },
