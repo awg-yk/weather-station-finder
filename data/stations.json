@@ -25941,7 +25941,7 @@
         "sunshine",
         "snow"
       ],
-      "stationType": "気象台等",
+      "stationType": "アメダス",
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "1976-12-31",
