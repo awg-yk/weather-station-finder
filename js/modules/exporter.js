@@ -53,6 +53,18 @@ const CSV_HEADER = [
   "観測期間",
 ];
 
+/** 廃止済み観測所の期間表示に添える見出し。
+ *
+ *  大半の廃止済み観測所（アメダス地点情報履歴 `amdmaster.index` 由来）は、observedFrom/observedTo が
+ *  実際の観測開始日・終了日なので「観測期間」でよい。一方、測候所履歴（`smaster.index`）由来の7地点は
+ *  observedFrom が観測開始日ではなく**気象庁の日別値の統計開始日**（日別値の電子化が始まった1961-01-01）
+ *  なので、「観測期間」と名乗ると実際の観測開始より新しい日付を断定してしまう
+ *  （例: 伊吹山は年ごとの値なら1919年、阿蘇山は1931年から存在する）。
+ *  そのため `periodBasis: "daily"` が付いたレコードは「日別値」と明示する。 */
+export function stationPeriodLabel(station) {
+  return station?.periodBasis === "daily" ? "日別値" : "観測期間";
+}
+
 function toCsvCell(value) {
   const text = String(value ?? "");
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -85,7 +97,11 @@ export function stationsToCsv(stations, { elementLabelMap, regionLabelMap } = {}
       elementNames,
       buildJmaStationLink(station) ?? buildJmaPrefectureLink(station) ?? "",
       station.discontinued ? "廃止済み" : "現役",
-      station.discontinued ? `${station.observedFrom ?? "?"} 〜 ${station.observedTo ?? "?"}` : "",
+      station.discontinued
+        ? `${station.periodBasis === "daily" ? "日別値: " : ""}${station.observedFrom ?? "?"} 〜 ${
+            station.observedTo ?? "?"
+          }`
+        : "",
     ];
   });
 

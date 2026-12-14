@@ -28,7 +28,7 @@
  *       （フェーズ18でCDN依存を解消し、npm配布物をリポジトリに同梱する方式に変更した）。
  */
 
-import { buildJmaStationLink, buildJmaPrefectureLink } from "./exporter.js";
+import { buildJmaStationLink, buildJmaPrefectureLink, stationPeriodLabel } from "./exporter.js";
 
 const STATION_TYPE_COLORS = {
   気象台等: "#1C7C8C", // --color-teal
@@ -62,7 +62,7 @@ export function buildPopupHtml(station, { elementLabelMap } = {}) {
   const prefectureLink = buildJmaPrefectureLink(station);
   // 廃止済み観測所は、precNo/blockNoが確定していればリンクに加えて観測期間も表示する（フェーズ19）
   const discontinuedPeriod = station.discontinued
-    ? `<br><span class="map-popup__no-link">廃止済み観測所（観測期間: ${escapeHtml(
+    ? `<br><span class="map-popup__no-link">廃止済み観測所（${escapeHtml(stationPeriodLabel(station))}: ${escapeHtml(
         station.observedFrom ?? "?"
       )} 〜 ${escapeHtml(station.observedTo ?? "?")}）</span>`
     : "";
@@ -72,9 +72,11 @@ export function buildPopupHtml(station, { elementLabelMap } = {}) {
     jmaLinkHtml = `<a href="${jmaLink}" target="_blank" rel="noopener noreferrer">気象庁の観測データを見る ↗</a>${discontinuedPeriod}`;
   } else if (station.discontinued) {
     // 廃止済みでprecNo/blockNoが未確定の場合は、リンクの代わりに観測期間だけを表示する
-    jmaLinkHtml = `<span class="map-popup__no-link">廃止済み観測所（観測期間: ${escapeHtml(
-      station.observedFrom ?? "?"
-    )} 〜 ${escapeHtml(station.observedTo ?? "?")}）。地点番号未確定のため気象庁ページへのリンクはありません。</span>`;
+    jmaLinkHtml = `<span class="map-popup__no-link">廃止済み観測所（${escapeHtml(
+      stationPeriodLabel(station)
+    )}: ${escapeHtml(station.observedFrom ?? "?")} 〜 ${escapeHtml(
+      station.observedTo ?? "?"
+    )}）。地点番号未確定のため気象庁ページへのリンクはありません。</span>`;
   } else if (prefectureLink) {
     jmaLinkHtml = `<a href="${prefectureLink}" target="_blank" rel="noopener noreferrer">都道府県の地点選択ページを開く ↗</a><br><span class="map-popup__no-link">（気象庁側に同名で複数の地点番号${escapeHtml(
       station.blockNoAmbiguousCandidates?.length ? `（${station.blockNoAmbiguousCandidates.join(" / ")}）` : ""

@@ -25925,6 +25925,7 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "1976-12-31",
+      "periodBasis": "daily",
       "precNo": "40",
       "blockNo": "1082"
     },
@@ -25946,7 +25947,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1968-12-31"
+      "observedTo": "1968-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "H751",
@@ -25968,6 +25970,7 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "2001-03-31",
+      "periodBasis": "daily",
       "precNo": "60",
       "blockNo": "47751"
     },
@@ -25989,7 +25992,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1962-12-31"
+      "observedTo": "1962-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "H894",
@@ -26011,6 +26015,7 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "2001-03-31",
+      "periodBasis": "daily",
       "precNo": "71",
       "blockNo": "47894"
     },
@@ -26032,7 +26037,8 @@
       "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1961-01-01",
-      "observedTo": "1965-12-31"
+      "observedTo": "1965-12-31",
+      "periodBasis": "daily"
     },
     {
       "id": "11011",
@@ -35010,6 +35016,7 @@
       "discontinued": true,
       "observedFrom": "1961-01-01",
       "observedTo": "2017-12-11",
+      "periodBasis": "daily",
       "precNo": "86",
       "blockNo": "47821"
     },

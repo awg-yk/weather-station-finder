@@ -8,7 +8,7 @@
  */
 
 import { h } from "../utils/helpers.js";
-import { buildJmaStationLink, buildJmaPrefectureLink } from "./exporter.js";
+import { buildJmaStationLink, buildJmaPrefectureLink, stationPeriodLabel } from "./exporter.js";
 
 /**
  * 観測要素タグは要素ごとに色分けする（CSS側の .tag--<id> と対応。凡例は観測要素フィルタのドット）。
@@ -89,7 +89,7 @@ function renderNameCellWithStatus(station) {
     h(
       "span",
       { class: "station-table__discontinued-period" },
-      `観測期間: ${formatPeriod(station.observedFrom)}〜${formatPeriod(station.observedTo)}`
+      `${stationPeriodLabel(station)}: ${formatPeriod(station.observedFrom)}〜${formatPeriod(station.observedTo)}`
     ),
   ]);
 }

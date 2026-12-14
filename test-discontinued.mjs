@@ -125,6 +125,29 @@ assert(popupHtmlWithLink.includes(`prec_no=${withLinkStation.precNo}`), "ポッ�
 assert(popupHtmlWithLink.includes("廃止済み観測所"), "リンクがあっても廃止済みである旨と観測期間は表示される");
 assert(popupHtmlWithLink.includes(withLinkStation.observedFrom), "リンクありでも観測期間（開始日）が表示される");
 
+// フェーズ39: 測候所履歴(smaster.index)由来の7地点は observedFrom が観測開始日ではなく
+// 日別値の統計開始日なので、「観測期間」ではなく「日別値」と表示する
+const dailyBasisStation = data.discontinuedStations.find((s) => s.periodBasis === "daily");
+assert(!!dailyBasisStation, "periodBasis=\"daily\" の廃止済み観測所が存在する（テストの前提）");
+assert(
+  data.discontinuedStations.filter((s) => s.periodBasis === "daily").length === 7,
+  `periodBasis=\"daily\" は7地点 (実際: ${data.discontinuedStations.filter((s) => s.periodBasis === "daily").length})`
+);
+assert(
+  data.discontinuedStations
+    .filter((s) => s.periodBasis === "daily")
+    .every((s) => s.observedFrom === "1961-01-01"),
+  "periodBasis=\"daily\" の地点はいずれも日別値の電子化開始日(1961-01-01)から始まる"
+);
+const popupDaily = buildPopupHtml(dailyBasisStation, { elementLabelMap: new Map() });
+assert(popupDaily.includes("日別値:"), "日別値基準の廃止済み観測所のポップアップは「日別値:」と表示する");
+assert(!popupDaily.includes("観測期間:"), "日別値基準の地点では「観測期間:」とは表示しない");
+assert(
+  buildPopupHtml(withLinkStation, { elementLabelMap: new Map() }).includes("観測期間:") ||
+    withLinkStation.periodBasis === "daily",
+  "アメダス履歴由来の廃止済み観測所は従来どおり「観測期間:」と表示する"
+);
+
 console.log("\nAll mapView discontinued-station tests passed.");
 
 // --- stationList.js（一覧の「廃止」タグ・観測期間表示） ---------------------
@@ -150,6 +173,12 @@ assert(
   "廃止済み観測所の行に観測開始年が表示される"
 );
 assert(!rows[1].querySelector("a"), "地点番号未確定の廃止済み観測所の地点名はリンクにならない");
+
+// フェーズ39: 一覧でも日別値基準の地点は「日別値:」と表示する
+const dailyContainer = document.createElement("div");
+renderStationTable(dailyContainer, [dailyBasisStation], { elementLabelMap, regionLabelMap });
+const dailyPeriodText = dailyContainer.querySelector(".station-table__discontinued-period")?.textContent ?? "";
+assert(dailyPeriodText.startsWith("日別値: "), `一覧で日別値基準の地点は「日別値: 」で始まる (実際: ${dailyPeriodText})`);
 
 assert(rows[2].classList.contains("station-table__row--discontinued"), "precNo確定済みの廃止済み観測所の行にも廃止クラスが付く");
 assert(rows[2].querySelector(".station-table__discontinued-badge")?.textContent === "廃止", "precNo確定済みでも「廃止」バッジは表示される");
