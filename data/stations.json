@@ -9315,7 +9315,7 @@
         "snow",
         "humidity"
       ],
-      "stationType": "アメダス",
+      "stationType": "気象台等",
       "precNo": "40",
       "blockNo": "47646"
     },
@@ -35128,7 +35128,7 @@
         "sunshine",
         "snow"
       ],
-      "stationType": "アメダス",
+      "stationType": "気象台等",
       "discontinued": true,
       "observedFrom": "1974-11-01",
       "observedTo": "2017-12-11",

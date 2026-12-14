@@ -33,6 +33,8 @@ data/stations.json の各観測所に precNo / blockNo としてマージする�
      照合対象から除外し、既存の値をそのまま残す
      （block_numbers.json は国内47都道府県のページから機械収集したものであり、
      手動確認で得た結論を機械的な再照合で上書きしないようにするため）
+  7. マージ後、blockNo が5桁の観測所の stationType を「気象台等」に正規化する
+     （詳細は normalize_station_type_by_block_no のコメントを参照）
 
 このスクリプトは複数回実行しても安全（precNo/blockNo・候補情報を都度上書きするだけ）。
 """
@@ -46,6 +48,37 @@ def load_manual_ids(stations_data):
     """precNo/blockNo をすでに確定済みの観測所のID集合（照合をスキップする対象）。
     scripts/extra_stations.json 由来の観測所と、過去に手動確認で確定した観測所の両方を含む。"""
     return {s["id"] for s in stations_data["stations"] if s.get("precNo") and s.get("blockNo")}
+
+
+def normalize_station_type_by_block_no(stations_data):
+    """blockNo が5桁の観測所の stationType を「気象台等」に直す。
+
+    stationType は build_stations.py が amedastable.json の type（A〜G）から決めているが、
+    気象庁「過去の気象データ検索」(etrn) 側の区分とは一致しないことがある。
+    etrn は地点を「気象官署（5桁のblock_no・{name}_s1.php 系のページ）」と
+    「アメダス（4桁のblock_no・{name}_a1.php 系のページ）」に分けており、
+    このアプリが扱うのは etrn のデータなので、5桁のblock_noを持つ地点は
+    amedastable.json 上の type に関わらず気象官署として扱うのが正しい。
+
+    実例: つくば（館野＝高層気象台, block_no=47646）は amedastable.json 上は
+    通常のアメダス扱いだが、etrn では気象官署として提供されている。
+
+    逆方向（5桁でないのに「気象台等」）は自動では直さない。amedastable.json が
+    単独のtypeコードを与えている地点（秩父別など）が該当し、どちらの区分が
+    妥当かの判断が必要なため、警告を出すだけにとどめる。
+    """
+    fixed = []
+    suspicious = []
+    for key in ("stations", "discontinuedStations"):
+        for station in stations_data.get(key, []):
+            block_no = str(station.get("blockNo") or "")
+            if len(block_no) >= 5:
+                if station.get("stationType") != "気象台等":
+                    fixed.append((station["id"], station["name"], block_no, station.get("stationType")))
+                    station["stationType"] = "気象台等"
+            elif block_no and station.get("stationType") == "気象台等":
+                suspicious.append((station["id"], station["name"], block_no))
+    return fixed, suspicious
 
 
 def main():
@@ -116,8 +149,11 @@ def main():
         else:
             unmatched.append((station["id"], station["name"], station["prefecture"]))
 
+    type_fixed, type_suspicious = normalize_station_type_by_block_no(stations_data)
+
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(stations_data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     total = len(stations_data["stations"])
     print(f"matched (prefecture+name): {matched - matched_by_name_only - matched_by_alias} / {total}")
@@ -127,6 +163,13 @@ def main():
     print(f"ambiguous (candidates recorded, not linked): {ambiguous_count} / {total}")
     print(f"unmatched (no candidate found): {len(unmatched)} / {total}")
     print(f"skipped (確定済みのprecNo/blockNoを保持): {skipped_manual} / {total}")
+    print(f"stationType normalized (blockNoが5桁 -> 気象台等): {len(type_fixed)}")
+    for row in type_fixed:
+        print("  ", row)
+    if type_suspicious:
+        print(f"\nwarn: blockNoが5桁でないのに「気象台等」の観測所 {len(type_suspicious)}件（要手動確認）")
+        for row in type_suspicious:
+            print("  ", row)
 
     if unmatched:
         print("\n--- unmatched stations (id, name, prefecture) ---")
