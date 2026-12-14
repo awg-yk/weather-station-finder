@@ -26,7 +26,7 @@ const data = JSON.parse(readFileSync("./data/stations.json", "utf-8"));
 // --- データ整合性 -----------------------------------------------------------
 
 assert(Array.isArray(data.discontinuedStations), "discontinuedStationsが配列として存在する");
-assert(data.discontinuedStations.length === 501, `廃止済み観測所は501件 (実際: ${data.discontinuedStations.length})`);
+assert(data.discontinuedStations.length === 500, `廃止済み観測所は500件 (実際: ${data.discontinuedStations.length})`);
 
 const regionIds = new Set(data.regions.map((r) => r.id));
 const mainIds = new Set(data.stations.map((s) => s.id));
@@ -41,7 +41,7 @@ data.discontinuedStations.forEach((s) => {
   assert(typeof s.lat === "number" && s.lat > 20 && s.lat < 46, `${s.name}: 緯度が日本国内の範囲`);
   assert(typeof s.lon === "number" && s.lon > 122 && s.lon < 154, `${s.name}: 経度が日本国内の範囲`);
   // フェーズ19: block_numbers.json（etrnの地点選択ページのスクレイピング結果）と突き合わせて
-  // 一意に一致した386件だけprecNo/blockNoを確定している。両方揃うか、両方とも無いかのどちらか。
+  // 一意に一致した385件だけprecNo/blockNoを確定している。両方揃うか、両方とも無いかのどちらか。
   assert(
     (s.precNo && s.blockNo) || (!s.precNo && !s.blockNo),
     `${s.name}: precNo/blockNoは両方揃うか両方とも無いかのどちらか`
@@ -52,7 +52,7 @@ const ids = data.discontinuedStations.map((s) => s.id);
 assert(new Set(ids).size === ids.length, "discontinuedStations内でidの重複がない");
 
 const withLink = data.discontinuedStations.filter((s) => s.precNo && s.blockNo);
-assert(withLink.length === 386, `precNo/blockNoが確定している廃止済み観測所は386件 (実際: ${withLink.length})`);
+assert(withLink.length === 385, `precNo/blockNoが確定している廃止済み観測所は385件 (実際: ${withLink.length})`);
 
 console.log("\nAll discontinued data-integrity checks passed.");
 

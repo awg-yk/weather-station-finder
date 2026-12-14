@@ -25992,29 +25992,6 @@
       "observedTo": "1962-12-31"
     },
     {
-      "id": "H821",
-      "name": "阿蘇山",
-      "kana": "アソサン",
-      "prefecture": "熊本県",
-      "region": "kyushu",
-      "lat": 32.88,
-      "lon": 131.0733,
-      "elements": [
-        "temperature",
-        "precipitation",
-        "wind",
-        "humidity",
-        "sunshine",
-        "snow"
-      ],
-      "stationType": "気象台等",
-      "discontinued": true,
-      "observedFrom": "1961-01-01",
-      "observedTo": "2017-12-11",
-      "precNo": "86",
-      "blockNo": "47821"
-    },
-    {
       "id": "H894",
       "name": "剣山",
       "kana": "ツルギサン",
@@ -35026,11 +35003,12 @@
         "precipitation",
         "wind",
         "sunshine",
-        "snow"
+        "snow",
+        "humidity"
       ],
       "stationType": "気象台等",
       "discontinued": true,
-      "observedFrom": "1974-11-01",
+      "observedFrom": "1931-01-01",
       "observedTo": "2017-12-11",
       "precNo": "86",
       "blockNo": "47821"
