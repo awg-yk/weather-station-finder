@@ -220,6 +220,31 @@ const { initMapView } = await import("./js/modules/mapView.js");
     createdMarkers[1].styleHistory.at(-1).radius === 6,
     "別の地点が選択されたら、前に選択されていたマーカーはハイライトが解除される"
   );
+
+  // フェーズ40: 選択が解除された（selectedStationId が null になった）ときもハイライトを戻す。
+  // ページ送りは selectedStationId だけを null にして visibleStations を変えない＝再描画されないため、
+  // ここで戻さないとその地点の○だけ大きいまま残ってしまう。
+  store.setState({ selectedStationId: null });
+  assert(
+    createdMarkers[0].styleHistory.at(-1).radius === 6,
+    `選択が解除されたらハイライトも解除される (実際: radius=${createdMarkers[0].styleHistory.at(-1).radius})`
+  );
+  assert(
+    createdMarkers[0].styleHistory.at(-1).weight === 2,
+    "ハイライト解除後の枠線は、対象に含まれている地点の太さ(2)に戻る"
+  );
+
+  // フェーズ40: ハイライト中に除外状態が変わっても、大きい○のままを保つ（塗り分けで縮まない）
+  store.setState({ selectedStationId: "A1" });
+  store.setState({ excludedIds: new Set(["A1"]) });
+  assert(
+    createdMarkers[0].styleHistory.at(-1).radius === 9,
+    "ハイライト中の地点を対象から外しても、○の大きさはハイライトのまま保たれる"
+  );
+  assert(
+    createdMarkers[0].styleHistory.at(-1).fillOpacity === 0.2,
+    "対象から外したことによる「薄い表示」は反映される"
+  );
 }
 
 // --- クラスタ表示中は zoomToShowLayer 経由でクラスタを解いてから開く -------

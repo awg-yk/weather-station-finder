@@ -394,14 +394,27 @@ export function initMapView({
    *   廃止済み観測所は既定で含まれるが、それ自体はユーザーによる「絞り込み」ではないので、
    *   isFilteredの判定には含めない（地域・観測要素・種別・検索語の実際の選択状態だけで判定する）。
    */
-  /** マーカーを「対象に含む（濃い＝type色）」/「外した（薄い）」で塗り分ける。 */
+  /** マーカーを「対象に含む（濃い＝type色）」/「外した（薄い）」で塗り分ける。
+   *  一覧の行クリック等で強調表示中（＝selectedMarker）のマーカーだけ、大きい○・太い枠線にする。
+   *  radius/weight をここに集約しているのは、塗り分けの更新で強調表示が消えたり、
+   *  逆に強調表示が解除されても大きいままになったりするのを防ぐため（フェーズ40）。 */
   function styleMarker(marker, station, isSelected) {
+    const focused = marker === selectedMarker;
     marker.setStyle({
+      radius: focused ? 9 : 6,
       fillColor: getMarkerColor(station),
       fillOpacity: isSelected ? 0.95 : 0.2,
       color: isSelected ? "#1B1F23" : "#fff",
-      weight: isSelected ? 2 : 1,
+      weight: focused ? 3 : isSelected ? 2 : 1,
     });
+  }
+
+  /** マーカー1つを、現在の除外状態・強調状態に合わせて塗り直す。 */
+  function restyleMarker(marker) {
+    const station = stationById.get(marker.stationId);
+    if (!station) return;
+    const excluded = store.getState().excludedIds ?? new Set();
+    styleMarker(marker, station, !excluded.has(station.id));
   }
 
   function render(stations, isFiltered) {
@@ -465,14 +478,22 @@ export function initMapView({
     if (!marker) return; // 絞り込みで現在の地図に表示されていない観測所は何もしない
     if (!markerLayer.hasLayer(marker)) return; // 除外中で地図に載っていない地点は何もしない
 
-    if (selectedMarker && selectedMarker !== marker) {
-      selectedMarker.setStyle({ radius: 6, weight: 1 });
-    }
-    marker.setStyle({ radius: 9, weight: 3 });
+    const previous = selectedMarker;
     selectedMarker = marker;
+    if (previous && previous !== marker) restyleMarker(previous);
+    restyleMarker(marker);
 
     map.panTo(marker.getLatLng());
     marker.openPopup();
+  }
+
+  /** 強調表示を解除し、元の大きさ・枠線に戻す。
+   *  これが無いと、選択が解除されても（絞り込みが変わらず再描画されない限り）
+   *  その地点の○だけ大きいまま残ってしまう（フェーズ40）。 */
+  function clearFocus() {
+    const previous = selectedMarker;
+    selectedMarker = null;
+    if (previous) restyleMarker(previous);
   }
 
   let lastSelectedStationId = null;
@@ -497,6 +518,7 @@ export function initMapView({
     if (state.selectedStationId !== lastSelectedStationId) {
       lastSelectedStationId = state.selectedStationId;
       if (state.selectedStationId != null) focusStation(state.selectedStationId);
+      else clearFocus();
     }
   });
 

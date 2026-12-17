@@ -264,7 +264,9 @@
   position: absolute;
   top: calc(100% + var(--space-2));
   left: 0;
-  z-index: 20;
+  /* Leafletのペイン(400)・コントロール(1000)・操作ヒント(1100)より前面に出す。
+     地図パネルの「i」の吹き出しが地図の裏に隠れてしまうため（フェーズ40）。 */
+  z-index: 1200;
   width: max-content;
   max-width: 340px;
   margin: 0;
